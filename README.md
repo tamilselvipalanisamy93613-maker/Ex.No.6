@@ -1,241 +1,412 @@
-# Ex.No.6 AI-Assisted Programming and Debugging
+# EXP-06: AI-Assisted Programming and Debugging
 
-# Date:28.11.2026
-# Register no.212225040460
-# Aim: Write and implement Python code that integrates with multiple AI tools to automate the task of interacting with APIs, comparing outputs, and generating actionable insights with Multiple AI Tools
+# Date : 28.11.2026
 
-## AI Tools Required:
-ChatGPT
-Gemini
-Microsoft Copilot
+## REG NO: 212223230172
 
-# Explanation:
-Experiment the persona pattern as a programmer for any specific applications related with your interesting area. 
-Generate the outoput using more than one AI tool and based on the code generation analyse and discussing that. 
-Learnerss generate
+---
 
-Python
-C
-Java
-using AI.
+# AIM
 
-Then
+To use AI tools for programming and debugging tasks in Python, C, and Java, and to evaluate their ability to generate code, identify bugs, optimize programs, explain complexity, and generate unit tests.
 
-identify bugs
-optimise code
-explain complexity
-generate unit tests
-Finally compare manual coding versus AI-assisted coding. 
-Deliverable
+---
 
-Code quality analysis.
-## Prompt Used:
-## Persona Pattern Prompt:
-Act as an experienced Python programmer. Develop a Python program for a Student Mark Analysis System. The program should accept marks for five subjects, calculate the total marks, average, and grade. Use simple Python code with proper variable names and functions. Explain the code, identify possible bugs, optimize the code, explain its time complexity, and generate unit tests. Present the output clearly.
+# OBJECTIVE
 
-## student_analysis.py (Python) :
+The objective of this experiment is to understand how AI tools can assist programmers in different stages of software development, including:
+
+- Writing programs
+- Debugging errors
+- Optimizing code
+- Analyzing time and space complexity
+- Generating unit tests
+- Comparing AI-assisted programming with manual coding
+
+---
+
+# PROBLEM STATEMENT
+
+Develop a simple program to check whether a given number is a **Palindrome** using Python, C, and Java.
+
+The same programming problem is implemented in all three languages using AI assistance.
+
+The generated programs are then:
+
+1. Tested for correctness.
+2. Analyzed for bugs.
+3. Optimized.
+4. Evaluated for time and space complexity.
+5. Tested using automatically generated unit tests.
+6. Compared with manually written code.
+
+---
+
+# PROCEDURE
+
+```text
+Problem Definition
+       ↓
+Generate Python Code
+       ↓
+Generate C Code
+       ↓
+Generate Java Code
+       ↓
+Identify Bugs
+       ↓
+Optimize Code
+       ↓
+Analyze Complexity
+       ↓
+Generate Unit Tests
+       ↓
+Compare Manual vs AI-Assisted Coding
+       ↓
+Code Quality Analysis
 ```
-def analyze_marks(marks):
-    total = sum(marks)
-    average = total / len(marks)
 
-    if average >= 90:
-        grade = "A"
-    elif average >= 75:
-        grade = "B"
-    elif average >= 50:
-        grade = "C"
-    else:
-        grade = "F"
+---
 
-    return total, average, grade
+# 1. PYTHON PROGRAM
 
+## Prompt Used
 
-marks = [90, 85, 80, 95, 75]
+> Write a Python program to check whether a given number is a palindrome. Use a function, include comments, and handle negative numbers appropriately.
 
-total, average, grade = analyze_marks(marks)
+## AI-Generated Code
 
-print("Total Marks:", total)
-print("Average:", average)
-print("Grade:", grade)
+```python
+def is_palindrome(number):
+    if number < 0:
+        return False
 
+    original = str(number)
+    return original == original[::-1]
+
+number = 12321
+
+if is_palindrome(number):
+    print("Palindrome")
+else:
+    print("Not a Palindrome")
 ```
-## Output:
+
+## Output
+
+```text
+Palindrome
 ```
-Total Marks: 425
-Average: 85.0
-Grade: B
-```
-## student_analysis.c (C)
-```
+
+---
+
+# 2. C PROGRAM
+
+## Prompt Used
+
+> Write a C program to check whether a given integer is a palindrome using a function.
+
+## AI-Generated Code
+
+```c
 #include <stdio.h>
 
-int main() {
-    int marks[5] = {90, 85, 80, 95, 75};
-    int total = 0;
-    float average;
-    char grade;
+int isPalindrome(int num)
+{
+    int original = num;
+    int reverse = 0;
 
-    for (int i = 0; i < 5; i++) {
-        if (marks[i] < 0 || marks[i] > 100) {
-            printf("Invalid Marks\n");
-            return 0;
-        }
-        total += marks[i];
+    while(num > 0)
+    {
+        reverse = reverse * 10 + num % 10;
+        num /= 10;
     }
 
-    average = total / 5.0;
+    return original == reverse;
+}
 
-    if (average >= 90)
-        grade = 'A';
-    else if (average >= 75)
-        grade = 'B';
-    else if (average >= 50)
-        grade = 'C';
+int main()
+{
+    int number = 12321;
+
+    if(isPalindrome(number))
+        printf("Palindrome\n");
     else
-        grade = 'F';
-
-    printf("Total Marks: %d\n", total);
-    printf("Average: %.1f\n", average);
-    printf("Grade: %c\n", grade);
+        printf("Not a Palindrome\n");
 
     return 0;
 }
 ```
+
 ## Output
-```
-Total Marks: 425
-Average: 85.0
-Grade: B
-```
-## StudentAnalysis.java (Java)
-```
-public class StudentAnalysis {
 
-    public static void main(String[] args) {
+```text
+Palindrome
+```
 
-        int[] marks = {90, 85, 80, 95, 75};
-        int total = 0;
+---
 
-        for (int mark : marks) {
-            if (mark < 0 || mark > 100) {
-                System.out.println("Invalid Marks");
-                return;
-            }
-            total += mark;
+# 3. JAVA PROGRAM
+
+## Prompt Used
+
+> Write a Java program to check whether a given integer is a palindrome using a method.
+
+## AI-Generated Code
+
+```java
+public class Palindrome {
+
+    static boolean isPalindrome(int num)
+    {
+        if(num < 0)
+            return false;
+
+        int original = num;
+        int reverse = 0;
+
+        while(num > 0)
+        {
+            reverse = reverse * 10 + num % 10;
+            num /= 10;
         }
 
-        double average = total / 5.0;
-        char grade;
+        return original == reverse;
+    }
 
-        if (average >= 90)
-            grade = 'A';
-        else if (average >= 75)
-            grade = 'B';
-        else if (average >= 50)
-            grade = 'C';
+    public static void main(String args[])
+    {
+        int number = 12321;
+
+        if(isPalindrome(number))
+            System.out.println("Palindrome");
         else
-            grade = 'F';
-
-        System.out.println("Total Marks: " + total);
-        System.out.println("Average: " + average);
-        System.out.println("Grade: " + grade);
+            System.out.println("Not a Palindrome");
     }
 }
 ```
+
 ## Output
+
+```text
+Palindrome
 ```
-Total Marks: 425
-Average: 85.0
-Grade: B
+
+---
+
+# 4. BUG IDENTIFICATION
+
+## Prompt Used
+
+> Review the following program for logical, syntax, runtime, and edge-case bugs. Identify any problems and suggest corrections.
+
+## Example Bug
+
+Consider the following Python code:
+
+```python
+def is_palindrome(number):
+    return str(number) == str(number)
 ```
 
-## OBJECTIVES
+### Problem
 
-- To understand AI-assisted programming.
-- To apply Persona Pattern for code generation.
-- To generate Python code using multiple AI tools.
-- To identify and correct bugs.
-- To optimize program performance.
-- To analyse time and space complexity.
-- To generate and execute unit test cases.
-- To compare manual coding and AI-assisted coding.
+The function compares the string with itself instead of its reverse, causing every input to return **True**.
 
+### Example
 
-## REQUIREMENTS ANALYSIS
+```text
+Input: 123
+Expected Output: False
+Actual Output: True
+```
 
-| Requirement Type | Description |
-|---|---|
-| Functional Requirement | Calculate total marks, average and grade. |
-| Input Requirement | Marks of five subjects. |
-| Processing Requirement | Calculate total and average and determine grade. |
-| Output Requirement | Display total marks, average and grade. |
-| Validation Requirement | Validate marks between 0 and 100. |
+### Corrected Code
 
-## SYSTEM DESIGN
+```python
+def is_palindrome(number):
+    if number < 0:
+        return False
 
-| Component | Description |
-|---|---|
-| Input Module | Receives subject marks. |
-| Validation Module | Checks valid marks. |
-| Calculation Module | Calculates total and average. |
-| Grade Module | Determines the grade. |
-| Output Module | Displays results. |
+    text = str(number)
+    return text == text[::-1]
+```
 
+### Observation
 
-## Code Quality Analysis:
+Comparing the original string with its reversed version correctly identifies palindrome numbers.
 
-| Criteria | Analysis |
-|---|---|
-| Code Quality | Simple, readable and understandable |
-| Bugs | Division by zero may occur if an empty list is provided |
-| Optimization | Using `sum()` makes calculation simple and efficient |
-| Time Complexity | O(n) |
-| Unit Testing | Test different mark values and empty input |
-| AI Assistance | AI helps generate, debug and explain code |
+---
 
+# 5. CODE OPTIMIZATION
 
-## Unit Test Cases:
+## Prompt Used
+
+> Optimize the palindrome program while maintaining correctness. Explain whether the optimization improves its time or space complexity.
+
+## Optimized Approach
+
+The optimized version avoids string conversion and reverses the digits mathematically.
+
+```python
+def is_palindrome(num):
+
+    if num < 0:
+        return False
+
+    original = num
+    reverse = 0
+
+    while num > 0:
+        reverse = reverse * 10 + num % 10
+        num //= 10
+
+    return original == reverse
+```
+
+### Optimization Analysis
+
+The optimized algorithm:
+
+- Eliminates string conversion.
+- Uses arithmetic operations only.
+- Uses constant extra memory.
+- Produces the same correct result.
+
+---
+
+# 6. COMPLEXITY ANALYSIS
+
+## Prompt Used
+
+> Explain the time and space complexity of the palindrome algorithm in Python, C, and Java.
+
+## Time Complexity
+
+Each digit is processed once.
+
+```text
+Time Complexity = O(d)
+```
+
+where **d** is the number of digits.
+
+## Space Complexity
+
+Only a few variables are used.
+
+```text
+Space Complexity = O(1)
+```
+
+### Complexity Comparison
+
+| Language | Time Complexity | Space Complexity |
+|---|---|---|
+| Python | O(d) | O(1) |
+| C | O(d) | O(1) |
+| Java | O(d) | O(1) |
+
+The algorithm has identical asymptotic complexity in all three programming languages.
+
+---
+
+# 7. UNIT TEST GENERATION
+
+## Prompt Used
+
+> Generate unit test cases for a palindrome function. Include normal, negative, non-palindrome, zero, and single-digit inputs.
+
+## Test Cases
+
 | Test Case | Input | Expected Output |
 |---|---|---|
-| 1 | `[90,85,80,95,75]` | Grade B |
-| 2 | `[95,95,95,95,95]` | Grade A |
-| 3 | `[60,60,60,60,60]` | Grade C |
-| 4 | `[20,30,40,30,20]` | Grade F |
+| Palindrome | 121 | True |
+| Non-Palindrome | 123 | False |
+| Negative Number | -121 | False |
+| Zero | 0 | True |
+| Single Digit | 8 | True |
+| Large Palindrome | 123454321 | True |
 
+## Python Unit Test Example
 
-## Manual Coding vs AI-Assisted Coding:
+```python
+import unittest
 
-| Manual Coding | AI-Assisted Coding |
-|---|---|
-| Code is written manually. | Code is generated with AI assistance. |
-| Requires more time. | Saves development time. |
-| Debugging is done manually. | AI helps identify possible bugs. |
-| Optimization requires programmer knowledge. | AI suggests optimization techniques. |
-| Unit tests are written manually. | AI can generate unit test cases. |
+class TestPalindrome(unittest.TestCase):
 
-## TESTING AND VALIDATION
+    def test_palindrome(self):
+        self.assertTrue(is_palindrome(121))
 
-| Testing Type | Purpose |
-|---|---|
-| Functional Testing | Checks the functionality of the program. |
-| Input Validation Testing | Checks valid and invalid inputs. |
-| Boundary Testing | Tests marks at the minimum and maximum values. |
-| Unit Testing | Tests individual functions. |
-| Output Testing | Checks the expected output. |
+    def test_not_palindrome(self):
+        self.assertFalse(is_palindrome(123))
 
-## FINAL OBSERVATION
-| Observation | Result |
-|---|---|
-| Code Generation | Successfully generated using AI prompts. |
-| Bug Identification | Possible errors were identified. |
-| Code Optimization | Code was improved using validation and functions. |
-| Complexity Analysis | Time complexity was analysed. |
-| Unit Testing | Multiple test cases were created. |
-| AI Comparison | Multiple AI tools were compared. |
+    def test_negative(self):
+        self.assertFalse(is_palindrome(-121))
 
-# Conclusion:
-AI tools help programmers generate code, identify bugs, optimize programs, explain complexity, and generate unit tests. Comparing outputs from multiple AI tools helps improve programming knowledge and code quality.
+    def test_zero(self):
+        self.assertTrue(is_palindrome(0))
 
-# Result: 
-The Python, C and Java programs were successfully generated using AI-assisted programming techniques. The code was analysed for quality, bugs, optimization, complexity and unit testing. The outputs of multiple AI tools were compared successfully.
+    def test_single_digit(self):
+        self.assertTrue(is_palindrome(8))
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+---
+
+# 8. MANUAL CODING VS AI-ASSISTED CODING
+
+| Criteria | Manual Coding | AI-Assisted Coding |
+|---|---|---|
+| Development Speed | Moderate | Very Fast |
+| Code Generation | Requires manual effort | Automatically generated |
+| Debugging | Developer identifies errors | AI suggests fixes |
+| Optimization | Requires experience | AI recommends improvements |
+| Complexity Analysis | Manual effort | AI provides instant explanation |
+| Unit Tests | Written manually | Automatically generated |
+| Learning | Better conceptual understanding | Faster with explanations |
+| Risk of Errors | Depends on programmer | AI may generate incorrect logic |
+| Customization | High | Depends on prompt quality |
+| Overall Productivity | Moderate | High |
+
+---
+
+# CODE QUALITY ANALYSIS
+
+The AI-generated programs were evaluated using the following criteria:
+
+- Correctness
+- Readability
+- Efficiency
+- Maintainability
+- Error Handling
+
+| Language | Correctness | Readability | Efficiency | Error Handling | Overall |
+|---|---|---|---|---|---|
+| Python | Excellent | Excellent | Excellent | Very Good | Excellent |
+| C | Excellent | Very Good | Excellent | Good | Very Good |
+| Java | Excellent | Excellent | Excellent | Very Good | Excellent |
+
+---
+
+# OBSERVATION
+
+- AI generated correct programs in Python, C, and Java.
+- AI quickly identified logical bugs and suggested fixes.
+- Complexity analysis and optimization were generated automatically.
+- AI produced useful unit-test cases covering common and edge cases.
+- Human review is still essential before deploying AI-generated code.
+
+---
+
+# RESULT
+
+Python, C, and Java programs for checking whether a number is a palindrome were successfully generated using AI assistance. Bugs were identified and corrected, the algorithm was optimized, time and space complexities were analyzed, and unit tests were generated successfully.
+
+---
+
+# CONCLUSION
+
+AI-assisted programming significantly improves development speed by helping programmers generate code, debug programs, optimize algorithms, analyze complexity, and generate unit tests. However, AI-generated code should always be verified through testing and manual review. The experiment demonstrates that combining **manual programming skills with AI assistance** results in a more efficient and reliable software development process.
